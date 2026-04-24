@@ -10,6 +10,7 @@ body {
     background: linear-gradient(135deg, #fceff9, #e0f7fa);
     text-align: center;
     overflow-x: hidden;
+    transition: 0.5s;
 }
 
 .box {
@@ -112,16 +113,43 @@ button {
 </div>
 
 <script>
+// PASSWORD + PLOT TWIST
 function checkPassword() {
     if (document.getElementById("password").value === "oldman") {
         document.getElementById("login").classList.add("hidden");
         document.getElementById("menu").classList.remove("hidden");
         explodeHearts();
     } else {
-        alert("Wrong password 😠");
+        document.body.style.background = "black";
+        document.body.style.color = "red";
+
+        document.getElementById("login").innerHTML =
+            "<h2>ACCESS DENIED</h2><p>...scanning...</p>";
+
+        setTimeout(() => {
+            document.getElementById("login").innerHTML =
+                "<h2>wait...</h2><p>that’s not the password i gave you...</p>";
+        }, 1500);
+
+        setTimeout(() => {
+            document.getElementById("login").innerHTML =
+                "<h2>so who are you trying to log in for? 🤨</h2>";
+        }, 3000);
+
+        setTimeout(() => {
+            document.body.style.background = "";
+            document.body.style.color = "";
+
+            document.getElementById("login").innerHTML =
+                `<h2>Enter Password 🌸</h2>
+                 <input type="password" id="password">
+                 <br>
+                 <button onclick="checkPassword()">Enter</button>`;
+        }, 5000);
     }
 }
 
+// EXPLORE
 function explore() {
     document.getElementById("menu").classList.add("hidden");
     document.getElementById("explorePage").classList.remove("hidden");
@@ -134,6 +162,7 @@ function explore() {
     }, 1000);
 }
 
+// HEARTS
 function explodeHearts() {
     for (let i = 0; i < 30; i++) {
         let heart = document.createElement("div");
@@ -146,11 +175,13 @@ function explodeHearts() {
     }
 }
 
+// BACK
 function goBack() {
     document.getElementById("explorePage").classList.add("hidden");
     document.getElementById("menu").classList.remove("hidden");
 }
 
+// EXIT FLOW
 function tryExit() {
     document.getElementById("explorePage").classList.add("hidden");
 
@@ -158,14 +189,14 @@ function tryExit() {
     document.body.style.color = "lime";
 
     document.getElementById("exitScene").classList.remove("hidden");
-    document.getElementById("exitText").innerText = "ERROR_403...";
+    document.getElementById("exitText").innerText = "ERROR_403... system breach...";
 
     setTimeout(() => {
         document.body.style.background = "";
         document.body.style.color = "";
 
         document.getElementById("exitText").innerText = "oh? you’re leaving?";
-
+        
         setTimeout(() => {
             document.getElementById("exitText").innerText = "so… you got another girl?";
             document.getElementById("choiceBtns").classList.remove("hidden");
@@ -174,6 +205,7 @@ function tryExit() {
     }, 2000);
 }
 
+// MOVING YES
 function moveYes() {
     let btn = document.getElementById("yesBtn");
     btn.style.position = "absolute";
@@ -183,26 +215,30 @@ function moveYes() {
     document.getElementById("exitText").innerText = "????";
 }
 
+// NO BUTTON
 function noChoice() {
     document.getElementById("exitText").innerText = "hmm okay… you better not 😒";
-    speakLine(); // 🔥 speech triggered here
+    speakLine();
 }
 
-// ✅ FIXED SPEECH
+// TEASING VOICE 😏
 function speakLine() {
-    if (!('speechSynthesis' in window)) {
-        alert("Speech not supported in this browser");
-        return;
-    }
+    if (!('speechSynthesis' in window)) return;
 
-    const msg = new SpeechSynthesisUtterance("I’m cute, you’re just aging.");
+    const msg = new SpeechSynthesisUtterance(
+        "nooo i don’ttt… haha… you’re funny."
+    );
 
     msg.volume = 1;
-    msg.rate = 1;
-    msg.pitch = 1.2;
+    msg.rate = 0.95;
+    msg.pitch = 1.4;
 
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(msg);
+    const voices = speechSynthesis.getVoices();
+    const softVoice = voices.find(v => v.name.toLowerCase().includes("google") || v.name.toLowerCase().includes("female"));
+    if (softVoice) msg.voice = softVoice;
+
+    speechSynthesis.cancel();
+    speechSynthesis.speak(msg);
 }
 </script>
 
